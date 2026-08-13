@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - My Personal Profile</title>
+    <link rel="stylesheet" href="~/css/profile.css" />
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background-color: #f4f6f8;
+                color: #222;
+            }
+
+            nav {
+                background-color: #222;
+                padding: 16px 40px;
+            }
+
+                nav .brand {
+                    color: white;
+                    font-size: 20px;
+                    font-weight: bold;
+                    text-decoration: none;
+                }
+
+                nav a {
+                    color: #ddd;
+                    text-decoration: none;
+                    margin-left: 25px;
+                }
+
+                    nav a:hover {
+                        color: white;
+                    }
+
+            main {
+                min-height: calc(100vh - 120px);
+                padding: 40px 20px;
+            }
+
+            footer {
+                text-align: center;
+                padding: 20px;
+                background-color: #222;
+                color: #ddd;
+            }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a class="brand" asp-controller="Profile" asp-action="Index">
+            My Profile
+        </a>
+
+        <a asp-controller="Profile" asp-action="Index">
+            Profile
+        </a>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>© 2026 My Personal Profile</p>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
